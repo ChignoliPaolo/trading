@@ -1,0 +1,42 @@
+# Trading System Configuration
+
+# Broker Configuration
+broker:
+  name: "interactive_brokers"
+  host: "127.0.0.1"
+  port: 7497  # 7497 for TWS, 4001 for IB Gateway
+  client_id: 1
+
+# Strategy Configuration
+strategy:
+  name: "moving_average_crossover"
+  symbol: "AAPL"  # The stock/contract to trade
+  fast_ma_period: 10  # Fast moving average period
+  slow_ma_period: 30  # Slow moving average period
+  quantity: 1  # Number of shares/contracts to trade
+
+# Data Configuration
+data:
+  history_days: 30  # Number of days of historical data to load
+  interval: "1d"  # Bar interval (e.g., "1m", "5m", "1h", "1d")
+
+# Risk Management
+risk:
+  max_position_size: 1000  # Maximum position size in account currency
+  max_risk_per_trade: 0.02  # Maximum risk per trade as a fraction of account value
+  stop_loss: 0.05  # Stop loss as a fraction of entry price (5%)
+
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  file: "trading_log.txt"  # Log file path (relative to the project root)
+  console: true  # Whether to log to console
+
+# Paper Trading
+paper_trading: true  # Set to false for live trading
+
+# Performance Tracking
+performance:
+  track_trades: true
+  save_trade_log: true
+  trade_log_file: "trades.csv"
